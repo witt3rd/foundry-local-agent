@@ -112,12 +112,20 @@ try
                     {
                         case nameof(GetWeather):
                             // Parse the tool arguments
-                            using (JsonDocument argsJson = JsonDocument.Parse(toolCall.FunctionArguments))
+                            using (
+                                JsonDocument argsJson = JsonDocument.Parse(
+                                    toolCall.FunctionArguments
+                                )
+                            )
                             {
-                                string location = argsJson.RootElement.GetProperty("location").GetString()
+                                string location =
+                                    argsJson.RootElement.GetProperty("location").GetString()
                                     ?? throw new InvalidOperationException("Location is required");
 
-                                string unit = argsJson.RootElement.TryGetProperty("unit", out JsonElement unitElement)
+                                string unit = argsJson.RootElement.TryGetProperty(
+                                    "unit",
+                                    out JsonElement unitElement
+                                )
                                     ? unitElement.GetString() ?? "fahrenheit"
                                     : "fahrenheit";
 
@@ -131,7 +139,9 @@ try
                             break;
 
                         default:
-                            throw new NotImplementedException($"Tool {toolCall.FunctionName} is not implemented");
+                            throw new NotImplementedException(
+                                $"Tool {toolCall.FunctionName} is not implemented"
+                            );
                     }
                 }
 
