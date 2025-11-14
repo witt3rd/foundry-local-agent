@@ -38,6 +38,34 @@ dotnet run
 USE_OPENAI=true OPENAI_API_KEY=sk-your-api-key-here dotnet run
 ```
 
+## Features
+
+### Tool Calling (Function Calling)
+
+The application demonstrates OpenAI's tool calling feature by implementing a weather lookup function. The model can:
+
+- Detect when it needs weather information
+- Call the local `GetWeather` function with appropriate parameters
+- Handle multiple tool calls in a single request
+- Support optional parameters (temperature unit: celsius/fahrenheit)
+- Generate natural language responses based on tool results
+
+**Example interaction:**
+```
+User: "What's the weather like in Boston and Paris? Compare them."
+
+Model: [Calls GetWeather("Boston") and GetWeather("Paris")]
+Assistant: "In Boston, it's currently sunny with a temperature of 72°F,
+while Paris is experiencing cloudy conditions at 18°C..."
+```
+
+The implementation shows:
+- Tool definition using `ChatTool.CreateFunctionTool`
+- JSON schema for function parameters
+- Handling `ChatFinishReason.ToolCalls`
+- Parsing tool arguments with `JsonDocument`
+- Multi-turn conversation loop
+
 ## Configuration
 
 The application uses environment variables for configuration:
